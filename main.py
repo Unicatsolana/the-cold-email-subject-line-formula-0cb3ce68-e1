@@ -16,6 +16,14 @@ def validate(text):
         raise ValueError(f"entry must be under 40 words, got {len(text.split())}")
     if text != text.strip() or not text.strip():
         raise ValueError("entry must not be blank or padded")
+    lines = text.splitlines()
+    if len(lines) != 2 or not lines[0].startswith("Formula: "):
+        raise ValueError("first line must be the fill-in formula")
+    if not lines[1].startswith("Example: "):
+        raise ValueError("second line must be the filled example")
+    for slot in ("[Name]", "[peer company]", "[costly problem]", "[number]", "[time]"):
+        if slot not in lines[0]:
+            raise ValueError(f"formula is missing slot {slot}")
     text.encode("utf-8")
     return text
 
